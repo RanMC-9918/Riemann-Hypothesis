@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="An interactive introduction to the Riemann zeta function and its nontrivial zeros." />
+    <title>The Riemann zeta function</title>
+    <link rel="stylesheet" href="./src/style.css?v=2" />
+  </head>
+  <body>
+    <main class="article page-width">
+        <h1>The Riemann Hypothesis</h1>
+        <h2></h2>
+        <br>
+        <p>For <em>s</em> &gt; 1, the Riemann zeta function (ζ = zeta) is defined by the Dirichlet series.</p>
+        <div class="equation-block">ζ(s) = <span class="sum-symbol" role="img" aria-label="sum from n equals 1 to infinity"><span class="sum-upper">∞</span><span class="sum-main" aria-hidden="true">∑</span><span class="sum-lower">n=1</span></span> 1/n<sup>s</sup> = 1/1<sup>s</sup> + 1/2<sup>s</sup> + 1/3<sup>s</sup> + ···</div>
+        <br>
+          <p> For
+              <em>s</em> ≤ 1, the series diverges, so its partial sums do not approach a finite value. 
+              Watch how as <em>s</em> increases, the series converges to a smaller value.</p>
+          <br>
+          <div class="controls controls-two">
+            <label class="control"><span>Terms, N <output id="terms-output">80</output></span><input id="terms-slider" type="range" min="8" max="240" value="80" /></label>
+            <label class="control"><span>Input, s <output id="power-output">1.50</output></span><input id="power-slider" type="range" min="1.2" max="2.5" step="0.01" value="1.5" /></label>
+          </div>
+          <div class="series-summary" aria-live="polite"><span id="series-formula">S<sub>N</sub>(<span id="series-power">1.50</span>), first <span id="series-count">80</span> terms</span><strong id="series-result">S<sub>N</sub> = <span id="series-result-value"></span> · <span id="series-status"></span></strong></div>
+          <canvas class="plot plot-tall" id="series-canvas" role="img" aria-label="Partial sums with aligned term sizes and the zeta limit"></canvas>
+        <br>
+        <p>You can prove that ζ(s) is only defined when <em>s</em> > 1 with Calculus. 
+          <em>S</em>=1 is simply the harmonic series from AP Calculus BC and anything under 
+          <em>s</em>=1 is divergent by p-series test.</p>
+        <br>
+        <img width="500px" src="maxresdefault.jpg" alt="">
+        <br>
+        <br>
+          <p>The zeta function also accepts complex inputs.
+             When complex <em>s</em> is equal to a value σ + ti where σ is the real component and <em>t</em>
+              is the coefficient of the complex component. Watch howthe first five terms change as you move either part of the input.</p>
+        <div class="demo-card">
+          <h3>The first five terms for a complex input</h3>
+          <p class="demo-intro">Each value is n<sup>−s</sup>. Move σ or t to update the input s and all five terms.</p>
+          <div class="controls controls-two">
+            <label class="control"><span>Real part, σ <output id="rotation-sigma-output">1.50</output></span><input id="rotation-sigma-slider" type="range" min="1.05" max="3" step="0.01" value="1.5" /></label>
+            <label class="control"><span>Imaginary part, t <output id="rotation-t-output">0.00</output></span><input id="rotation-t-slider" type="range" min="0" max="20" step="0.01" value="0" /></label>
+          </div>
+          <div class="complex-readout"><span><em>s</em> = <strong id="rotation-input-value"></strong></span></div>
+          <div class="series-summary"><span>1<sup>−s</sup></span><strong id="rotation-term-1"></strong></div>
+          <div class="series-summary"><span>2<sup>−s</sup></span><strong id="rotation-term-2"></strong></div>
+          <div class="series-summary"><span>3<sup>−s</sup></span><strong id="rotation-term-3"></strong></div>
+          <div class="series-summary"><span>4<sup>−s</sup></span><strong id="rotation-term-4"></strong></div>
+          <div class="series-summary"><span>5<sup>−s</sup></span><strong id="rotation-term-5"></strong></div>
+        </div>
+      
+        <p>Each term after the first is a complex number whenever <em>s</em> is
+           a complex number. Now look at how σ  and t contribute to the final sum of ζ(s). 
+           Try increasing the imaginary part of <em>s</em> from 0 and watch how the terms detach from the
+            real axis and converge onto a point on the 
+           complex axis.</p>
+     
+        <div class="controls controls-two">
+            <label class="control"><span>Real part, σ <output id="curve-sigma-output">1.50</output></span><input id="curve-sigma-slider" type="range" min="1.05" max="3" step="0.01" value="1.5" /></label>
+            <label class="control"><span>Terms, N <output id="curve-count-output">100</output></span><input id="curve-count-slider" type="range" min="4" max="240" value="100" /></label>
+          </div>
+          <label class="control control-wide"><span>Imaginary part, t <output id="curve-t-output">0.00</output></span><input id="curve-t-slider" type="range" min="0" max="2" step="0.01" value="0" /></label>
+          <div class="series-summary"><span>Partial sum, S<sub>N</sub>(σ + ti)</span><strong id="curve-value"></strong></div>
+          <div class="series-summary"><span>Full sum, ζ(σ + ti)</span><strong id="curve-complex-target"></strong></div>
+          <canvas class="plot plot-tall" id="curve-canvas" role="img" aria-label="Complex partial sums curving toward the zeta value for the selected complex input"></canvas>
+          
+          <br>
+          
+          <p>The complex part of <em>s</em> rotates each term in the sum so that 
+            it spirals at the resultant red dot zeta value.
+            The important thing to realize is that the zeta function converges to
+             a value whether the input is imaginary or not as long as the real part 
+             of <em>s</em> is greater than 1.</p>
+<br>
+        <p>If a function can input and output a complex number it is called a complex function.
+          This means instead of a single line of inputs and outputs, 
+          we have a plane of inputs and a plane of outputs.
+           To get a feel for that, it helps to first use a simpler function than ζ. 
+           <br>
+           <br>
+           Consider 
+           <br>f(s) = s<sup>2</sup>. 
+           <br>
+           <br>
+           If 
+           <br>s = a + bi,
+           <br> 
+           <br>then squaring gives (remember that i<sup>2</sup> = −1):
+           
+           <br>(a<sup>2</sup> − b<sup>2</sup>) + 2abi.
+           <br>
+           <br> A point has become another point
+        </p>
+        <br><br>
+           <p>Try the selected point below. 
+            A point on the real axis squares to a nonnegative real number.
+            The point i squares to −1. 
+            
+            This simple example gives us a visual vocabulary for thinking about ζ: input points move, and lines of inputs turn into curves of outputs.</p>
+        <div class="controls controls-two">
+            <label class="control"><span>Real part, a <output id="square-a-output">1.00</output></span><input id="square-a-slider" type="range" min="-2" max="2" step="0.01" value="1" /></label>
+            <label class="control"><span>Imaginary part, b <output id="square-b-output">1.00</output></span><input id="square-b-slider" type="range" min="-2" max="2" step="0.01" value="1" /></label>
+          </div>
+          <div class="series-summary"><span>s² = (a² − b²) + 2abi</span><strong id="square-result"></strong></div>
+          <canvas class="plot plot-tall" id="square-canvas" role="img" aria-label="A complex point and its image under the squaring function"></canvas>
+        
+        <p>Complex functions with a complex derivative are 
+          called analytic at the points where that derivative exists.
+           Analyticity is more specific than being merely smooth: 
+           nearby values fit together according to strong rules exactly like a point being 
+           differentiable in Calc. The Reimann zeta function is analytic at every point except s = 1, 
+           where is it a pole. (Like a vertical asymtote)
+        </p>
+        <div class="demo-card">
+          <p class="demo-intro">Move the real input toward s = 1. The curve grows without bound near the pole.</p>
+          <label class="control control-wide"><span>Real input, s <output id="real-zeta-input">0.50</output></span><input id="real-zeta-slider" type="range" min="-3" max="3" step="0.01" value="0.5" /></label>
+          <div class="series-summary"><span>ζ(s)</span><strong id="real-zeta-value"></strong></div>
+          <canvas class="plot plot-medium" id="real-zeta-canvas" role="img" aria-label="The real zeta function with its pole at s equals 1"></canvas>
+          <p class="plot-footnote" id="real-zeta-note"></p>
+        </div>
+      <br>
+      <p>Knowing that the Zeta function is usually analytic tells is that we can expect smooth behavior
+        even with complex inputs.
+         Try smoothly increasing the imaginary part of <em>s</em> and look
+          at the movement of the output of the point.</p>
+        <br>
+      <div class="controls controls-two">
+            <label class="control"><span>Real part, σ <output id="sigma-output">0.50</output></span><input id="sigma-slider" type="range" min="-1" max="2.2" step="0.01" value="0.5" /></label>
+            <label class="control"><span>Imaginary part, t <output id="t-output">14.13</output></span><input id="t-slider" type="range" min="-15" max="15" step="0.0001" value="14.1347" /></label>
+          </div>
+          <div class="complex-readout" aria-live="polite"><span><em>s</em> = <strong id="input-value"></strong></span><span>ζ(<em>s</em>) = <strong id="zeta-value"></strong></span></div>
+          <div class="plot-pair">
+            <div><div class="plot-label"><span>Input</span><small>the point s</small></div><canvas class="plot plot-medium" id="input-canvas" role="img" aria-label="Complex input plane with the selected s point"></canvas></div>
+            <div><div class="plot-label"><span>Output</span><small>the point ζ(s)</small></div><canvas class="plot plot-medium" id="output-canvas" role="img" aria-label="Complex output plane with the zeta value"></canvas></div>
+          </div>
+          <p class="plot-footnote" id="point-note"></p>
+          <br>
+          <p>You should see the point in the output plane moving in smooth curves or figure 8s around the origin.</p>
+          <br>
+          <img width="600" src="zeta.jpg" alt="">
+          <br>
+          <p>These smooth movements all pass through the origin creating curves. Every time it passes through
+            the origin it means that the zeta function has a zero at that point.</p>
+          <br>
+          <p>You might have noticed that the last demo has been using values of <em>s</em>
+          with real parts smaller than 1. This is thanks to the analytic continuation of the zeta function, a 
+        method for extending the domain of the function beyond its original definition. Its not really important how they do it but just know that <em>s</em> can be less than 1 
+      and that although its no longer defined as such, the Zeta function is still based off of the Dirichlet series. </p>
+        <br>
+       
+
+      
+
+      <section class="story-section" id="zeros">
+        <p>Remember that a zero is an input <em>s</em> for which ζ(s) = 0. 
+          The continuation has zeros at the negative even integers <em>s</em> = −2, −4, −6, …, 
+          called the trivial zeros. It should be easy to see why for those s values
+          the Riemann Zeta function returns 0. 
+          The other zeros, called nontrivial zeros>,
+           lie in the critical strip 0 &lt; Re(<em>s</em>) &lt; 1. 
+           The first is at approximately <em>s</em> = 1/2 + 14.1347<i>i</i>.
+           Re(<em>s</em>) just means the real part of <em>s</em>.
+          </p>
+        <div class="demo-card">
+          <p class="demo-intro">Trace ζ(1/2 + <em>ti</em>) as <em>t</em> increases. The path approaches the origin at each zero.</p>
+          <label class="control control-wide"><span>How far up the line to render? <output id="trace-output">30.0</output></span><input id="trace-slider" type="range" min="2" max="60" step="0.1" value="30" /></label>
+          <canvas class="plot plot-tall" id="trace-canvas" role="img" aria-label="Zeta function output tracing a path in the complex plane"></canvas>
+          <div class="plot-legend"><span><i class="legend-line"></i>ζ(1/2 + ti)</span><span><i class="legend-zero"></i>known zeros</span></div>
+          <p class="plot-footnote">The path is a numerical picture. The marked points show the first few known zeros on this line.</p>
+        </div>
+        <p>The line Re(<em>s</em>) = 1/2 is called the critical line. 
+          The Riemann Hypothesis asserts that every nontrivial zero lies on it.</p>
+        <p>These names describe two different regions. The critical strip
+           is the vertical band 0 &lt; Re(<em>s</em>) &lt; 1. The critical line
+            is the single vertical line through its middle, Re(<em>s</em>) = 1/2. 
+            It has already been proved that all nontrivial zeros lie in the critical strip
+             by Bernhard Riemann in 1859.
+          The Reimann Hypothesis goes even further and says that they all lie on the critical line.
+        Well I guess its also already been proven.
+        </p>
+        <p>Before that however, the Clay Mathematics Institute designated the Riemann Hypothesis 
+          as one of seven Millennium Prize Problems, offering a $1 million reward for its solution. 
+        Still now, only 1 (the Poincaré Conjecture) has been verified and awarded the money. Computers have checked 
+        the first 100 billion zeros and none have been found outside the critical line. 
+      Try moving the dot below to find a zero for yourself. The first 20 are graphed for you already.</p>
+          <p class="demo-intro">Move the selected input across the strip. The yellow line is Re(s) = 1/2, and the markers show known nontrivial zeros at different imaginary parts.</p>
+          <div class="controls controls-two">
+            <label class="control"><span>Real part, σ <output id="strip-sigma-output">0.50</output></span><input id="strip-sigma-slider" type="range" min="0" max="1" step="0.01" value="0.5" /></label>
+            <label class="control"><span>Imaginary part, t <output id="strip-t-output">14.13</output></span><input id="strip-t-slider" type="range" min="0" max="80" step="0.01" value="14.1347" /></label>
+          </div>
+          <div class="complex-readout" aria-live="polite">
+            <span>Selected input s = <strong id="strip-point-output"></strong>
+            </span><span>ζ(s) = <strong id="strip-zeta-output"></strong></span></div>
+          <canvas class="plot plot-medium" id="strip-canvas" role="img" aria-label="The critical strip with the critical line and known zero locations"></canvas>
+      </section>
+      <section class="story-section final-section" id="primes">
+        <h2>The Euler product</h2>
+        <p>Unique factorization gives ζ a second representation. For Re(<em>s</em>) &gt; 1, it factors over the primes:</p>
+        <div class="equation-block equation-small">ζ(s) = ∏<sub>p prime</sub> (1 − 1/p<sup>s</sup>)<sup>−1</sup></div>
+        <p>This product connects the distribution of primes with the values and zeros of ζ.</p>
+        <div class="demo-card">
+          <h3>Finite Euler products</h3>
+          <p class="demo-intro">At <em>s</em> = 2, add prime factors and compare the finite product with ζ(2) = π<sup>2</sup>/6.</p>
+          <label class="control control-wide"><span>Prime factors used <output id="prime-count-output">8</output></span><input id="prime-count-slider" type="range" min="1" max="25" value="8" /></label>
+          <div class="series-summary"><span>Current prime product</span><strong id="prime-product-output"></strong></div>
+          <canvas class="plot plot-medium" id="prime-canvas" role="img" aria-label="Euler product approximation using more prime factors"></canvas>
+        </div>
+        <p>Why do primes appear here? Every positive integer can be built from primes in exactly one way, apart from the order of multiplication. That unique factorization lets us reorganize the terms of the series by prime factors. When Re(<em>s</em>) &gt; 1, the resulting product converges and equals the same ζ(s) as the sum.</p>
+        <p>A finite product uses only a handful of primes, so it is only an approximation. As we include more prime factors, we can compare it with a partial sum of the series. Both should move toward the same value when the input is in the region where the formulas converge. If the two approximations disagree at a small cutoff, that is not a contradiction; it is a reminder that both are still unfinished calculations.</p>
+        <div class="demo-card">
+          <h3>Two routes toward the same value</h3>
+          <p class="demo-intro">Choose an input greater than 1 and a cutoff. One estimate adds the first N terms; the other multiplies the first N prime factors. Both are approximations to ζ(s).</p>
+          <div class="controls controls-two">
+            <label class="control"><span>Input, s <output id="compare-power-output">2.00</output></span><input id="compare-power-slider" type="range" min="1.1" max="3.5" step="0.01" value="2" /></label>
+            <label class="control"><span>Factors / terms <output id="compare-count-output">12</output></span><input id="compare-count-slider" type="range" min="2" max="25" value="12" /></label>
+          </div>
+          <div class="series-summary"><span>Partial sum S<sub>N</sub>(s)</span><strong id="compare-sum-output"></strong></div>
+          <div class="series-summary"><span>Prime product</span><strong id="compare-product-output"></strong></div>
+          <canvas class="plot plot-medium" id="compare-canvas" role="img" aria-label="Comparing partial sums and finite Euler products"></canvas>
+          <p class="plot-footnote">The prime factors used are the first N primes; the sum uses the first N positive integers.</p>
+        </div>
+        <p>The product makes a bridge between a function defined by adding over every integer and the prime numbers that build those integers. The bridge is exact for Re(<em>s</em>) &gt; 1. From there, analytic continuation carries information about ζ into other regions, including the places where its zeros live.</p>
+      </section>
+
+    
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
