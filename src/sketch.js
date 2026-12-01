@@ -269,17 +269,38 @@ export function mountSketches() {
     console.warn("Skipping the optional trivial-zero demo because its controls or canvas are absent.");
   }
 
+  const hasPrimeDemo = hasElements(
+    "prime-count-slider",
+    "prime-count-output",
+    "prime-product-output",
+    "prime-canvas",
+  );
   const primeSlider = byId("prime-count-slider");
   const renderPrimes = () => {
+    if (!hasPrimeDemo) return;
     const count = Number(primeSlider.value);
     byId("prime-count-output").value = count;
     byId("prime-product-output").textContent = drawPrimeProduct(byId("prime-canvas"), count).value.toFixed(6);
   };
-  primeSlider.addEventListener("input", renderPrimes);
+  if (hasPrimeDemo) {
+    primeSlider.addEventListener("input", renderPrimes);
+  } else {
+    console.warn("Skipping the optional Euler-product demo because its controls or canvas are absent.");
+  }
 
+  const hasCompareDemo = hasElements(
+    "compare-power-slider",
+    "compare-count-slider",
+    "compare-power-output",
+    "compare-count-output",
+    "compare-sum-output",
+    "compare-product-output",
+    "compare-canvas",
+  );
   const comparePowerSlider = byId("compare-power-slider");
   const compareCountSlider = byId("compare-count-slider");
   const renderCompare = () => {
+    if (!hasCompareDemo) return;
     const power = Number(comparePowerSlider.value);
     const count = Number(compareCountSlider.value);
     const values = drawCompare(byId("compare-canvas"), count, power);
@@ -288,8 +309,12 @@ export function mountSketches() {
     byId("compare-sum-output").textContent = values.sum.toFixed(6);
     byId("compare-product-output").textContent = values.product.toFixed(6);
   };
-  comparePowerSlider.addEventListener("input", renderCompare);
-  compareCountSlider.addEventListener("input", renderCompare);
+  if (hasCompareDemo) {
+    comparePowerSlider.addEventListener("input", renderCompare);
+    compareCountSlider.addEventListener("input", renderCompare);
+  } else {
+    console.warn("Skipping the optional sum/product comparison because its controls or canvas are absent.");
+  }
 
   const renderAll = () => {
     renderSeries();
@@ -305,8 +330,8 @@ export function mountSketches() {
     if (hasZeroDemo) renderZeros();
     renderStrip();
     if (hasTrivialDemo) renderTrivial();
-    renderPrimes();
-    renderCompare();
+    if (hasPrimeDemo) renderPrimes();
+    if (hasCompareDemo) renderCompare();
   };
   let resizeFrame = 0;
   const observer = new ResizeObserver(() => {

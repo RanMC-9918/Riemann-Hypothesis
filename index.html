@@ -162,7 +162,7 @@
           The other zeros, called nontrivial zeros>,
            lie in the critical strip 0 &lt; Re(<em>s</em>) &lt; 1. 
            The first is at approximately <em>s</em> = 1/2 + 14.1347<i>i</i>.
-           Re(<em>s</em>) just means the real part of <em>s</em>.
+           (Re(<em>s</em>) just means the real part of <em>s</em>.)
           </p>
         <div class="demo-card">
           <p class="demo-intro">Trace ζ(1/2 + <em>ti</em>) as <em>t</em> increases. The path approaches the origin at each zero.</p>
@@ -173,15 +173,15 @@
         </div>
         <p>The line Re(<em>s</em>) = 1/2 is called the critical line. 
           The Riemann Hypothesis asserts that every nontrivial zero lies on it.</p>
-        <p>These names describe two different regions. The critical strip
+        <p>The critical strip and the critical line describe 2 different regions. The critical strip
            is the vertical band 0 &lt; Re(<em>s</em>) &lt; 1. The critical line
             is the single vertical line through its middle, Re(<em>s</em>) = 1/2. 
             It has already been proved that all nontrivial zeros lie in the critical strip
              by Bernhard Riemann in 1859.
           The Reimann Hypothesis goes even further and says that they all lie on the critical line.
-        Well I guess its also already been proven.
+      Which has also been proven by Levent Alpöge & Claude in 2026.
         </p>
-        <p>Before that however, the Clay Mathematics Institute designated the Riemann Hypothesis 
+        <p>Before that though, the Clay Mathematics Institute designated the Riemann Hypothesis 
           as one of seven Millennium Prize Problems, offering a $1 million reward for its solution. 
         Still now, only 1 (the Poincaré Conjecture) has been verified and awarded the money. Computers have checked 
         the first 100 billion zeros and none have been found outside the critical line. 
@@ -196,35 +196,9 @@
             </span><span>ζ(s) = <strong id="strip-zeta-output"></strong></span></div>
           <canvas class="plot plot-medium" id="strip-canvas" role="img" aria-label="The critical strip with the critical line and known zero locations"></canvas>
       </section>
-      <section class="story-section final-section" id="primes">
-        <h2>The Euler product</h2>
-        <p>Unique factorization gives ζ a second representation. For Re(<em>s</em>) &gt; 1, it factors over the primes:</p>
-        <div class="equation-block equation-small">ζ(s) = ∏<sub>p prime</sub> (1 − 1/p<sup>s</sup>)<sup>−1</sup></div>
-        <p>This product connects the distribution of primes with the values and zeros of ζ.</p>
-        <div class="demo-card">
-          <h3>Finite Euler products</h3>
-          <p class="demo-intro">At <em>s</em> = 2, add prime factors and compare the finite product with ζ(2) = π<sup>2</sup>/6.</p>
-          <label class="control control-wide"><span>Prime factors used <output id="prime-count-output">8</output></span><input id="prime-count-slider" type="range" min="1" max="25" value="8" /></label>
-          <div class="series-summary"><span>Current prime product</span><strong id="prime-product-output"></strong></div>
-          <canvas class="plot plot-medium" id="prime-canvas" role="img" aria-label="Euler product approximation using more prime factors"></canvas>
-        </div>
-        <p>Why do primes appear here? Every positive integer can be built from primes in exactly one way, apart from the order of multiplication. That unique factorization lets us reorganize the terms of the series by prime factors. When Re(<em>s</em>) &gt; 1, the resulting product converges and equals the same ζ(s) as the sum.</p>
-        <p>A finite product uses only a handful of primes, so it is only an approximation. As we include more prime factors, we can compare it with a partial sum of the series. Both should move toward the same value when the input is in the region where the formulas converge. If the two approximations disagree at a small cutoff, that is not a contradiction; it is a reminder that both are still unfinished calculations.</p>
-        <div class="demo-card">
-          <h3>Two routes toward the same value</h3>
-          <p class="demo-intro">Choose an input greater than 1 and a cutoff. One estimate adds the first N terms; the other multiplies the first N prime factors. Both are approximations to ζ(s).</p>
-          <div class="controls controls-two">
-            <label class="control"><span>Input, s <output id="compare-power-output">2.00</output></span><input id="compare-power-slider" type="range" min="1.1" max="3.5" step="0.01" value="2" /></label>
-            <label class="control"><span>Factors / terms <output id="compare-count-output">12</output></span><input id="compare-count-slider" type="range" min="2" max="25" value="12" /></label>
-          </div>
-          <div class="series-summary"><span>Partial sum S<sub>N</sub>(s)</span><strong id="compare-sum-output"></strong></div>
-          <div class="series-summary"><span>Prime product</span><strong id="compare-product-output"></strong></div>
-          <canvas class="plot plot-medium" id="compare-canvas" role="img" aria-label="Comparing partial sums and finite Euler products"></canvas>
-          <p class="plot-footnote">The prime factors used are the first N primes; the sum uses the first N positive integers.</p>
-        </div>
-        <p>The product makes a bridge between a function defined by adding over every integer and the prime numbers that build those integers. The bridge is exact for Re(<em>s</em>) &gt; 1. From there, analytic continuation carries information about ζ into other regions, including the places where its zeros live.</p>
-      </section>
-
+      
+      <p>The Hypothesis has many applications from prime numbers to cryptography and other math. The End.
+      </p>
     
     </main>
     <script type="module" src="./src/main.js"></script>
